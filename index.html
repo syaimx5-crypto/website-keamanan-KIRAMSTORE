@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keamanan Seller - KIRAM STORE</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:
+  radial-gradient(circle at top,#0f5132,#02150f 45%,#000 100%);
+  color:white;
+  padding:25px;
+}
+
+.container{
+  max-width:1050px;
+  margin:auto;
+}
+
+.header{
+  text-align:center;
+  margin-bottom:25px;
+}
+
+.header h1{
+  color:#22c55e;
+  font-size:34px;
+  margin-bottom:8px;
+}
+
+.header p{
+  color:#b6b6b6;
+  font-size:14px;
+}
+
+.box{
+  background:rgba(2,18,12,.85);
+  border:1px solid rgba(34,197,94,.45);
+  border-radius:22px;
+  padding:25px;
+  margin-bottom:22px;
+  box-shadow:0 0 35px rgba(34,197,94,.12);
+  backdrop-filter:blur(10px);
+}
+
+.box-title{
+  font-size:22px;
+  color:#22c55e;
+  margin-bottom:18px;
+}
+
+label{
+  color:#d8ffe8;
+  font-size:14px;
+  font-weight:bold;
+}
+
+input{
+  width:100%;
+  padding:15px;
+  border:none;
+  outline:none;
+  border-radius:14px;
+  background:#020b07;
+  border:1px solid rgba(255,255,255,.08);
+  color:white;
+  font-size:15px;
+  margin-top:8px;
+}
+
+input:focus{
+  border-color:#22c55e;
+  box-shadow:0 0 18px rgba(34,197,94,.2);
+}
+
+button{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:14px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:14px;
+  transition:.25s;
+  position:relative;
+  overflow:hidden;
+}
+
+/* EFEK LIGHTNING */
+button::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-120%;
+  width:80%;
+  height:100%;
+  background:linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,.6),
+    transparent
+  );
+  transform:skewX(-20deg);
+}
+
+button:hover::before{
+  animation:lightning .7s linear;
+}
+
+@keyframes lightning{
+  0%{
+    left:-120%;
+  }
+
+  100%{
+    left:140%;
+  }
+}
+
+button:hover{
+  transform:translateY(-3px) scale(1.02);
+}
+
+.btn-buat{
+  background:linear-gradient(135deg,#22c55e,#15803d);
+  color:white;
+  box-shadow:0 8px 0 #064e3b;
+}
+
+.btn-buat:hover{
+  box-shadow:
+  0 0 12px #22c55e,
+  0 0 25px #22c55e,
+  0 0 45px rgba(34,197,94,.6);
+}
+
+.btn-salin{
+  background:linear-gradient(135deg,#16a34a,#166534);
+  color:white;
+}
+
+.btn-salin:hover{
+  box-shadow:
+  0 0 12px #22c55e,
+  0 0 25px #22c55e,
+  0 0 45px rgba(34,197,94,.6);
+}
+
+.btn-hapus{
+  background:linear-gradient(135deg,#ef4444,#991b1b);
+  color:white;
+}
+
+.btn-hapus:hover{
+  box-shadow:
+  0 0 12px #ef4444,
+  0 0 25px #ef4444,
+  0 0 45px rgba(239,68,68,.6);
+}
+
+.note{
+  margin-top:13px;
+  color:#a7a7a7;
+  font-size:13px;
+  text-align:center;
+  line-height:1.6;
+}
+
+#error{
+  display:none;
+  background:rgba(127,29,29,.7);
+  border:1px solid rgba(248,113,113,.5);
+  color:#fecaca;
+  padding:15px;
+  border-radius:15px;
+  margin-bottom:20px;
+  white-space:pre-wrap;
+}
+
+.grid-info{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-bottom:22px;
+}
+
+.info-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(34,197,94,.25);
+  border-radius:18px;
+  padding:18px;
+  text-align:center;
+}
+
+.info-card h3{
+  color:#22c55e;
+  font-size:24px;
+}
+
+.info-card p{
+  color:#aaa;
+  font-size:13px;
+  margin-top:5px;
+}
+
+.seller-card{
+  background:#020b07;
+  border:1px solid rgba(34,197,94,.35);
+  border-radius:18px;
+  padding:18px;
+  margin-top:15px;
+}
+
+.seller-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:12px;
+}
+
+.seller-top h3{
+  color:#22c55e;
+  font-size:21px;
+  word-break:break-word;
+}
+
+.badge{
+  background:rgba(34,197,94,.15);
+  color:#86efac;
+  border:1px solid rgba(34,197,94,.35);
+  padding:6px 10px;
+  border-radius:999px;
+  font-size:12px;
+}
+
+.seller-card p{
+  color:#d1d5db;
+  margin-top:8px;
+  font-size:14px;
+}
+
+.action-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:15px;
+}
+
+@media(max-width:700px){
+
+  body{
+    padding:16px;
+  }
+
+  .header h1{
+    font-size:26px;
+  }
+
+  .grid-info{
+    grid-template-columns:1fr;
+  }
+
+  .action-row{
+    grid-template-columns:1fr;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h1>🛡️ Keamanan Seller</h1>
+    <p>
+      Panel khusus untuk membuat, menyalin, 
+      dan menghapus akun seller KIRAM STORE.
+    </p>
+  </div>
+
+  <div id="error"></div>
+
+  <div class="grid-info">
+
+    <div class="info-card">
+      <h3>🔐</h3>
+      <p>Akun aman tersimpan di Firebase</p>
+    </div>
+
+    <div class="info-card">
+      <h3>⚡</h3>
+      <p>Password dibuat otomatis random</p>
+    </div>
+
+    <div class="info-card">
+      <h3>🧹</h3>
+      <p>Hapus seller tanpa Cloud Functions</p>
+    </div>
+
+  </div>
+
+  <!-- BUAT SELLER -->
+  <div class="box">
+
+    <div class="box-title">
+      + Buat Akun Seller
+    </div>
+
+    <label>Username Seller</label>
+
+    <input 
+    type="text" 
+    id="username" 
+    placeholder="Contoh: seller123">
+
+    <button 
+    class="btn-buat" 
+    onclick="buatSeller()">
+
+      + Buat Akun Seller
+
+    </button>
+
+    <div class="note">
+      Username ini dipakai seller untuk login website utama.
+      Password dibuat otomatis secara random.
+    </div>
+
+  </div>
+
+  <!-- LIST SELLER -->
+  <div class="box">
+
+    <div class="box-title">
+      📋 List Akun Seller
+    </div>
+
+    <div id="listSeller"></div>
+
+  </div>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+<script>
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCQEpdewrc4EbWbJ4u50QJtD5KdvPSe3QM",
+  authDomain: "kiram-store.firebaseapp.com",
+  projectId: "kiram-store",
+  storageBucket: "kiram-store.firebasestorage.app",
+  messagingSenderId: "1092270611106",
+  appId: "1:1092270611106:web:bc787754bbc7b9bf5415fb"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const db = firebase.firestore();
+
+
+// ERROR
+function tampilError(pesan){
+
+  const errorBox = document.getElementById("error");
+
+  errorBox.style.display = "block";
+
+  errorBox.innerText = pesan;
+
+}
+
+
+// PASSWORD RANDOM
+function generatePassword(){
+
+  return Math.random().toString(36).slice(-8);
+
+}
+
+
+// BUAT SELLER
+async function buatSeller(){
+
+  const usernameInput = document.getElementById("username");
+
+  const username = usernameInput.value.trim().toLowerCase();
+
+  if(username === ""){
+
+    alert("Username seller wajib diisi!");
+    return;
+
+  }
+
+  const password = generatePassword();
+
+  try{
+
+    await db.collection("seller").add({
+
+      username: username,
+      password: password,
+      dibuat: new Date().toLocaleString("id-ID")
+
+    });
+
+    alert("Seller berhasil dibuat!");
+
+    usernameInput.value = "";
+
+    loadSeller();
+
+  }catch(error){
+
+    console.error(error);
+
+    tampilError(
+      "Gagal membuat seller:\n\n" + error.message
+    );
+
+  }
+
+}
+
+
+// LOAD SELLER
+async function loadSeller(){
+
+  const listSeller = document.getElementById("listSeller");
+
+  listSeller.innerHTML = "";
+
+  try{
+
+    const snapshot = await db.collection("seller").get();
+
+    if(snapshot.empty){
+
+      listSeller.innerHTML = `
+        <div class="note">
+          Belum ada akun seller.
+        </div>
+      `;
+
+      return;
+
+    }
+
+    snapshot.forEach((doc)=>{
+
+      const data = doc.data();
+
+      listSeller.innerHTML += `
+
+      <div class="seller-card">
+
+        <div class="seller-top">
+
+          <h3>${data.username || "-"}</h3>
+
+          <span class="badge">
+            Seller
+          </span>
+
+        </div>
+
+        <p>
+          <b>Username:</b> ${data.username || "-"}
+        </p>
+
+        <p>
+          <b>Password:</b> ${data.password || "-"}
+        </p>
+
+        <p>
+          <b>Dibuat:</b> ${data.dibuat || "-"}
+        </p>
+
+        <div class="action-row">
+
+          <button 
+          class="btn-salin"
+          onclick="salinAkun('${data.username}','${data.password}')">
+
+            📋 Salin Akun
+
+          </button>
+
+          <button 
+          class="btn-hapus"
+          onclick="hapusSeller('${doc.id}')">
+
+            🗑 Hapus Seller
+
+          </button>
+
+        </div>
+
+      </div>
+
+      `;
+
+    });
+
+  }catch(error){
+
+    console.error(error);
+
+    tampilError(
+      "Gagal memuat seller:\n\n" + error.message
+    );
+
+  }
+
+}
+
+
+// SALIN AKUN
+function salinAkun(username,password){
+
+  const text = 
+`Username: ${username}
+Password: ${password}`;
+
+  navigator.clipboard.writeText(text);
+
+  alert("Akun berhasil disalin!");
+
+}
+
+
+// HAPUS SELLER
+async function hapusSeller(id){
+
+  if(!confirm(
+    "Yakin ingin menghapus seller ini dari list?"
+  )) return;
+
+  try{
+
+    await db.collection("seller").doc(id).delete();
+
+    alert("Seller berhasil dihapus!");
+
+    loadSeller();
+
+  }catch(error){
+
+    console.error(error);
+
+    tampilError(
+      "Gagal menghapus seller:\n\n" + error.message
+    );
+
+  }
+
+}
+
+
+// LOAD PERTAMA
+loadSeller();
+
+</script>
+
+</body>
+</html>
